@@ -2,6 +2,9 @@
 
 import { useEffect, useRef, useState } from "react";
 import { ArrowDownRight, ArrowUpRight, AudioLines, Menu, Plus, X } from "lucide-react";
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import ArtifactScene from "@/components/experience/ArtifactScene";
 
 const artifacts = [
   { id: "001", name: "The Afterclock", type: "TEMPORAL OBJECT", note: "A clock that remembers what hasn't happened yet.", year: "∞ / 01" },
@@ -14,9 +17,21 @@ export default function Home() {
   const [sound, setSound] = useState(false);
   const [active, setActive] = useState("threshold");
   const [cursor, setCursor] = useState({ x: 0, y: 0 });
+  const [dreamForm, setDreamForm] = useState("ORGANIC");
+  const [dreamMaterial, setDreamMaterial] = useState("OXIDE");
+  const [dreamMade, setDreamMade] = useState(false);
+  const [selectedArtifact, setSelectedArtifact] = useState<(typeof artifacts)[number] | null>(null);
   const heroRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
+    gsap.registerPlugin(ScrollTrigger);
+    const motion = gsap.matchMedia();
+    motion.add("(prefers-reduced-motion: no-preference)", () => {
+      gsap.utils.toArray<HTMLElement>(".section-pad").forEach((section) => {
+        gsap.fromTo(section.children, { y: 34, opacity: 0 }, { y: 0, opacity: 1, duration: 0.9, stagger: 0.12, ease: "power3.out", scrollTrigger: { trigger: section, start: "top 78%" } });
+      });
+      gsap.fromTo(".hero-title-wrap", { y: 35, opacity: 0 }, { y: 0, opacity: 1, duration: 1.15, delay: 0.15, ease: "power3.out" });
+    });
     const move = (event: MouseEvent) => setCursor({ x: event.clientX, y: event.clientY });
     window.addEventListener("mousemove", move);
     const sections = ["threshold", "hall", "anatomy", "dream", "archive"];
@@ -24,7 +39,7 @@ export default function Home() {
       entries.forEach((entry) => { if (entry.isIntersecting) setActive(entry.target.id); });
     }, { threshold: 0.45 });
     sections.forEach((id) => { const el = document.getElementById(id); if (el) observer.observe(el); });
-    return () => { window.removeEventListener("mousemove", move); observer.disconnect(); };
+    return () => { window.removeEventListener("mousemove", move); observer.disconnect(); motion.revert(); };
   }, []);
 
   const scrollTo = (id: string) => {
@@ -54,7 +69,7 @@ export default function Home() {
         <div className="hero-index"><span>FIG. 000</span><span>AN EXHIBITION OF UNREALITIES</span></div>
         <div className="hero-center">
           <div className="orbit orbit-one" /><div className="orbit orbit-two" /><div className="orbit orbit-three" />
-          <div className="artifact-core"><div className="core-inner"><span>NOTHING</span><span>IS</span><span>IMPOSSIBLE</span></div><div className="core-glint" /></div>
+          <ArtifactScene />
           <span className="floating-label label-left">OBJECT / 00—X</span>
           <span className="floating-label label-right">EXISTENCE: UNCONFIRMED</span>
           <span className="floating-label label-bottom">MOVE THROUGH THE UNKNOWN ↗</span>
@@ -76,7 +91,7 @@ export default function Home() {
       <section className="hall section-pad" id="hall">
         <div className="section-heading"><div><span className="eyebrow">02 / THE COLLECTION</span><h2>Hall of <em>Almosts.</em></h2></div><span className="section-count">03 OBJECTS /  ∞ POSSIBILITIES</span></div>
         <div className="artifact-grid">{artifacts.map((item, i) => <article className={`artifact-card card-${i + 1}`} key={item.id}>
-          <div className="artifact-visual"><span className="artifact-number">({item.id})</span><div className={`specimen specimen-${i + 1}`}><div className="specimen-shape" /><div className="specimen-shadow" /></div><span className="visual-caption">UNSTABLE FORM / DO NOT DEFINE</span><button className="inspect-button" aria-label={`Inspect ${item.name}`}><Plus size={18}/></button></div>
+          <div className="artifact-visual"><span className="artifact-number">({item.id})</span><div className={`specimen specimen-${i + 1}`}><div className="specimen-shape" /><div className="specimen-shadow" /></div><span className="visual-caption">UNSTABLE FORM / DO NOT DEFINE</span><button className="inspect-button" aria-label={`Inspect ${item.name}`} onClick={() => setSelectedArtifact(item)}><Plus size={18}/></button></div>
           <div className="artifact-info"><div><span className="eyebrow">{item.type}</span><h3>{item.name}</h3><p>{item.note}</p></div><span className="artifact-year">{item.year}</span></div>
         </article>)}</div>
       </section>
@@ -88,8 +103,13 @@ export default function Home() {
 
       <section className="dream section-pad" id="dream">
         <div className="dream-top"><span className="eyebrow">04 / DREAM PRESS</span><span className="live-dot">● INTERACTIVE EXPERIMENT</span></div>
-        <div className="dream-content"><h2>Make something<br/><em>that shouldn't.</em></h2><p>A small machine for the things<br/>you cannot explain.</p><button className="dream-button" onClick={() => alert("The Dream Press is warming up. The full creation lab is coming next.")}>OPEN THE DREAM PRESS <ArrowUpRight size={18}/></button></div>
-        <div className="dream-shape"><div className="liquid-orb"/><div className="orb-ring orb-ring-1"/><div className="orb-ring orb-ring-2"/><span>YOUR IDEA<br/>GOES HERE</span></div>
+        <div className="dream-content"><h2>Make something<br/><em>that shouldn't.</em></h2><p>A small machine for the things<br/>you cannot explain.</p><div className="dream-controls">
+          <label>FORM<select value={dreamForm} onChange={(event) => { setDreamForm(event.target.value); setDreamMade(false); }}><option>ORGANIC</option><option>CRYSTAL</option><option>VOID</option></select></label>
+          <label>MATTER<select value={dreamMaterial} onChange={(event) => { setDreamMaterial(event.target.value); setDreamMade(false); }}><option>OXIDE</option><option>CHROME</option><option>ACID</option></select></label>
+          <button className="dream-button" onClick={() => setDreamMade(true)}>GENERATE SPECIMEN <ArrowUpRight size={18}/></button>
+          {dreamMade && <span className="dream-result">SPECIMEN GENERATED / {dreamForm} × {dreamMaterial}</span>}
+        </div></div>
+        <div className="dream-shape"><div className={`liquid-orb form-${dreamForm.toLowerCase()} matter-${dreamMaterial.toLowerCase()}`}/><div className="orb-ring orb-ring-1"/><div className="orb-ring orb-ring-2"/><span>YOUR IDEA<br/>GOES HERE</span></div>
         <span className="dream-coordinate">X: UNKNOWN / Y: UNDEFINED / Z: MAYBE</span>
       </section>
 
@@ -99,6 +119,7 @@ export default function Home() {
         <div className="archive-bottom"><p>Some things are better left<br/>beautifully unfinished.</p><a href="mailto:hello@theunmade.world">LEAVE A TRACE <ArrowUpRight size={17}/></a></div>
       </section>
 
+      {selectedArtifact && <div className="artifact-modal" role="dialog" aria-modal="true" aria-label={selectedArtifact.name}><div className="artifact-modal-card"><button className="modal-close" onClick={() => setSelectedArtifact(null)} aria-label="Close"><X /></button><span className="eyebrow">ARCHIVE RECORD / {selectedArtifact.id}</span><h2>{selectedArtifact.name}</h2><p>{selectedArtifact.note}</p><span className="modal-stamp">EXISTENCE: UNCONFIRMED</span></div></div>}
       <footer><a className="wordmark" href="#threshold">THE UNMADE<span>®</span></a><span>AN UNREALITY BY DESIGN.</span><span>© 2026 / OUTSIDE OF TIME</span><button onClick={() => scrollTo("threshold")}>BACK TO THE BEGINNING ↑</button></footer>
       <div className="progress-rail"><span className={active === "threshold" ? "active" : ""}/><span className={active === "hall" ? "active" : ""}/><span className={active === "anatomy" ? "active" : ""}/><span className={active === "dream" ? "active" : ""}/><span className={active === "archive" ? "active" : ""}/></div>
     </main>
