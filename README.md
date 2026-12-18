@@ -1,34 +1,48 @@
 # THE UNMADE®
 
-*A museum of things that never existed.*
+**A museum of things that never existed.**
 
-An experimental editorial web experience exploring impossible objects, alternate realities, and unfinished ideas.
+An experimental digital exhibition about impossible objects, alternate realities and ideas that have not been made yet.
 
-## Stack
+## Run it on your computer
 
-- Next.js App Router + React + TypeScript
-- GSAP (animation layer, ready for upcoming motion work)
-- Three.js (3D layer, planned for the next build phase)
-- Custom CSS, responsive layouts, reduced-motion support
-
-## Run locally
+1. Install **Node.js 20 or newer** from https://nodejs.org/.
+2. Open this repository in VS Code.
+3. Open **Terminal → New Terminal**.
+4. Run:
 
 ```bash
 npm install
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000).
+5. Open **http://localhost:3000** in Chrome.
 
-## Current experience
+Keep the terminal running while you view the website. Press `Ctrl + C` in the terminal to stop the development server.
 
-- Cinematic threshold / hero
-- Hall of Almosts artifact collection
-- Anatomy Room
-- Dream Press teaser
-- Archive and navigation
-- Responsive layout, cursor interaction, scroll progress, and motion preferences
+## Publish it online with Vercel
 
-## Next build phase
+1. Sign in at https://vercel.com/ using your GitHub account.
+2. Select **Add New → Project**.
+3. Import **digitalkrishna135/the-unmade**.
+4. Keep the detected framework set to **Next.js**.
+5. Click **Deploy**. The current project does not need environment variables.
+6. Vercel will provide a public `*.vercel.app` URL. Future pushes to `main` can deploy automatically.
 
-Bring in the real-time Three.js scene, GSAP ScrollTrigger choreography, functional artifact inspection, and the interactive Dream Press creator.
+## What's in the experience
+
+- Cinematic editorial landing page and exhibition navigation
+- Real-time Three.js metallic artifact with pointer response
+- GSAP scroll entrances and reduced-motion handling
+- Hall of Almosts with inspectable artifact records
+- Anatomy Room visual explainer
+- Dream Press form/material experiments
+- Responsive layout and WebGL fallback
+
+## Stack
+
+Next.js 15, React 19, TypeScript, Three.js, GSAP, Lucide, custom CSS.
+
+## Project status
+
+The source code is on the `main` branch. Before sharing the site publicly, confirm that the production build succeeds and finish the Vercel deployment.
