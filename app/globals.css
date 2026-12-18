@@ -26,3 +26,5 @@
 .modal-stamp{display:inline-block;margin-top:30px;padding:9px 12px;border:1px solid #765044;color:#d08a6e;font:8px 'DM Mono';letter-spacing:.13em}
 @media(max-width:800px){.artifact-scene{inset:8% 0}.dream-controls{align-items:stretch}.dream-controls label{flex:1;min-width:calc(50% - 8px)}.dream-controls .dream-button{width:100%;justify-content:space-between}.artifact-modal-card{padding:38px 26px}}
 @media(prefers-reduced-motion:reduce){.artifact-scene{opacity:.9}}
+
+.artifact-scene.webgl-unavailable:before{content:"";position:absolute;inset:18%;border-radius:48% 52% 38% 62%/38% 44% 56% 62%;background:radial-gradient(ellipse at 30% 22%,#e5b58d 0%,#a54e36 20%,#532b2b 48%,#171416 78%);box-shadow:inset -22px -25px 45px #08080a,0 0 100px #b8503533;animation:float 7s ease-in-out infinite alternate}
